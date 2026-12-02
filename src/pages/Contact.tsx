@@ -31,30 +31,23 @@ export default function Contact() {
       course: courseCode ? `${courseCode} ${courseByCode(courseCode)?.title ?? ""}` : "Full path or not sure",
       message: String(form.get("message") ?? "").trim(),
     };
-    if (!data.name || !data.email || !data.sector) {
-      setError("Add your name, email and the sector you’re interested in.");
+    if (!data.name || !data.sector) {
+      setError("Add your name and the sector you’re interested in.");
       return;
     }
     setError("");
-    if (!site.waitlistEndpoint) {
-      // No form service configured yet: open the visitor's email app with the details filled in.
-      const body = Object.entries(data).map(([k, v]) => `${k}: ${v}`).join("\n");
-      window.location.href = `mailto:${site.email}?subject=${encodeURIComponent("Waitlist: " + data.sector)}&body=${encodeURIComponent(body)}`;
-      setStatus("sent");
-      return;
-    }
-    setStatus("sending");
-    try {
-      const res = await fetch(site.waitlistEndpoint, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(data),
-      });
-      if (!res.ok) throw new Error(String(res.status));
-      setStatus("sent");
-    } catch {
-      setStatus("error");
-    }
+    // Send the filled form straight to WhatsApp (no form service needed).
+    const lines = [
+      "*Wynex waitlist request*",
+      `Name: ${data.name}`,
+      `Email: ${data.email}`,
+      data.phone && `Phone: ${data.phone}`,
+      `Sector: ${data.sector}`,
+      `Course: ${data.course}`,
+      data.message && `Note: ${data.message}`,
+    ].filter(Boolean);
+    setStatus("sent");
+    window.location.href = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(lines.join("\n"))}`;
   }
 
   const courseOptions = sectorCode ? coursesInSector(sectorCode) : [];
@@ -69,7 +62,7 @@ export default function Contact() {
           <div className="rounded-lg border border-brand/40 bg-brand-wash p-8" role="status">
             <h2 className="font-display text-2xl font-bold">You’re on the waitlist</h2>
             <p className="mt-2 leading-relaxed text-ink-soft">
-              We’ll email you when enrolment opens for your sector, with your early-bird price.
+              WhatsApp should have opened with your details filled in. Press send there and we’ll message you when enrolment opens, with your early-bird price.
             </p>
           </div>
         ) : (
@@ -85,8 +78,8 @@ export default function Contact() {
               </label>
             </div>
             <label className="block text-sm font-semibold">
-              Email
-              <input name="email" type="email" autoComplete="email" required className="field" />
+              Email <span className="font-normal text-slate">(optional)</span>
+              <input name="email" type="email" autoComplete="email" className="field" />
             </label>
             <label className="block text-sm font-semibold">
               Career sector
@@ -113,7 +106,7 @@ export default function Contact() {
               </p>
             )}
             <button type="submit" className="btn-primary" disabled={status === "sending"}>
-              {status === "sending" ? "Joining…" : "Join the waitlist"}
+              Join the waitlist on WhatsApp
             </button>
             <p className="text-xs text-slate">We use these details only to contact you about Wynex courses.</p>
           </form>

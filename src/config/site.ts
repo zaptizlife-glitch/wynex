@@ -6,8 +6,8 @@ export const site = {
   city: "Bengaluru, Karnataka, India",
   email: "admissions@wynexinstitute.com",
   // Replace with the real numbers before going live.
-  phone: "+91 00000 00000",
-  whatsapp: "910000000000", // digits only, with country code, for wa.me links
+  phone: "+91 70345 82130",
+  whatsapp: "917034582130", // digits only, with country code, for wa.me links
   url: "https://wynexinstitute.com",
   // While true, every course shows "Coming soon" and the button joins the waitlist.
   comingSoon: true,
