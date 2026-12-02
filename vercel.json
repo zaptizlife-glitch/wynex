@@ -1,0 +1,7 @@
+{
+  "redirects": [
+    { "source": "/institutes/:path*", "destination": "/programs", "permanent": true },
+    { "source": "/institutes", "destination": "/programs", "permanent": true }
+  ],
+  "rewrites": [{ "source": "/(.*)", "destination": "/index.html" }]
+}

@@ -1,0 +1,32 @@
+{
+ "passMark": 60,
+ "resubmissions": 2,
+ "resubmitWithinDays": 3,
+ "flow": [
+  "Submit the assignment",
+  "AI first review against the rubric",
+  "Authorised mentor review and marks",
+  "Detailed written feedback",
+  "Revise and resubmit if below 60% (max 2 times)",
+  "Certificate after all assignments and the final project are passed"
+ ],
+ "rubric": [
+  {
+   "criterion": "Task completion and accuracy",
+   "weight": 40
+  },
+  {
+   "criterion": "Quality of practical output",
+   "weight": 30
+  },
+  {
+   "criterion": "Explanation and documentation",
+   "weight": 20
+  },
+  {
+   "criterion": "Professional presentation and on-time submission",
+   "weight": 10
+  }
+ ],
+ "note": "AI never approves a pass on its own; an authorised mentor always confirms."
+}
